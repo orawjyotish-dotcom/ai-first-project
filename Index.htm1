@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Chat</title>
+<style>
+body{font-family:Arial;background:#343541;color:white;margin:0}
+.header{background:#202123;padding:15px;text-align:center;font-weight:bold}
+#chat{padding:15px;height:70vh;overflow:auto}
+.msg{padding:10px;margin:10px 0;border-radius:10px}
+.user{background:#444654;text-align:right}
+.ai{background:#444654}
+input{width:75%;padding:12px;border-radius:10px;border:none}
+button{padding:12px 15px;background:#10a37f;color:white;border:none;border-radius:10px}
+.box{position:fixed;bottom:0;width:100%;background:#343541;padding:10px;text-align:center}
+</style>
+</head>
+<body>
+<div class="header">My AI - ChatGPT Style</div>
+<div id="chat">
+<div class="msg ai">Hi! Ami tomar AI. Kichu jiggesh koro.</div>
+</div>
+<div class="box">
+<input id="inp" placeholder="Message likho...">
+<button onclick="send()">Send</button>
+</div>
+<script>
+function send(){
+let v=document.getElementById('inp').value;
+if(!v) return;
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="msg user">'+v+'</div>';
+let reply="Bhalo prosno! Ami ekhon demo AI, pore asol ChatGPT API lagabo.";
+if(v.toLowerCase().includes('hi')||v.toLowerCase().includes('hello')) reply="Hello! Kemon acho?";
+if(v.toLowerCase().includes('tomar nam')) reply="Amar nam My AI. Tomake help korar jonno banano.";
+if(v.toLowerCase().includes('ke baniyeche')) reply="Tomake ar amake mile Jyotish baniyeche!";
+chat.innerHTML+='<div class="msg ai">'+reply+'</div>';
+document.getElementById('inp').value='';
+chat.scrollTop=chat.scrollHeight;
+}
+</script>
+</body>
+  </html>
+  
