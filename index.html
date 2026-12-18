@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My AI Chat</title>
+<style>
+body{font-family:Arial;background:#f0f0f0;text-align:center;padding:20px}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+input{width:90%;padding:10px;margin:10px}
+button{padding:10px 20px;background:green;color:white;border:none;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🤖 My AI Chat</h2>
+<p id="chat">Hi! আমাকে কিছু জিজ্ঞেস করো</p>
+<input id="q" placeholder="এখানে লেখো...">
+<br><button onclick="ask()">Send</button>
+</div>
+<script>
+function ask(){
+let q=document.getElementById('q').value;
+document.getElementById('chat').innerHTML="তুমি বললে: "+q+"<br><br>AI: বাহ! খুব ভালো প্রশ্ন।";
+}
+</script>
+</body>
+</html>
